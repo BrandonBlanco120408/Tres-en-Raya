@@ -90,7 +90,7 @@ class MainActivity : AppCompatActivity()
 }
 private fun verifyCols(): Boolean
 {
-    for (i in 0 <= ..<cols)
+    for (i in 0..<cols)
     {
         if (Tablero[0][i]==Tablero[0][i]==Tablero[2][i] &&Tablero[0][i]="")
     }
@@ -98,7 +98,7 @@ private fun verifyCols(): Boolean
 }
 private fun verifyRows(): Boolean
 {
-    for (i in 0 <= ..<rows)
+    for (i in 0  ..<rows)
     {
         if (Tablero[i][0]==Tablero[i][0]==Tablero[i][2]&&Tablero[0][i]="")
     }
