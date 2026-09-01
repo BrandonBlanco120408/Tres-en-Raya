@@ -31,7 +31,6 @@
             android:layout_height="@dimen/buttonHeight"
             android:layout_margin="@dimen/buttonMargin"
             android:textSize="@dimen/buttonTextSize"
-            tex
             />
         <Button
             android:id="@+id/BTN01"
