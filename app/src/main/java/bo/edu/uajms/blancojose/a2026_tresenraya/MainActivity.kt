@@ -1,12 +1,112 @@
 package bo.edu.uajms.blancojose.a2026_tresenraya
 
 import android.os.Bundle
+import android.util.Log
+import android.widget.Button
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import kotlin.math.log
 
 class MainActivity : AppCompatActivity()
 {
+    //controls
+    private lateinit var BTNTablero: Array<Button>
+    private lateinit var TXVPlayer: TextView
+    private lateinit var BTNRestart: Button
+    private lateinit var Tablero: Array<Array<String>>
+    //var
+    private val rows= 3
+    private val cols= 3;
+    private var currentPlayer= 0;
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        //inicialize variables
+        BTNTablero= arrayOf(
+            findViewById(R.id.BTN00),
+            findViewById(R.id.BTN01),
+            findViewById(R.id.BTN02),
+            findViewById(R.id.BTN10),
+            findViewById(R.id.BTN11),
+            findViewById(R.id.BTN12),
+            findViewById(R.id.BTN20),
+            findViewById(R.id.BTN21),
+            findViewById(R.id.BTN22)
+        )
+        TXVPlayer = findViewById(R.id.TXVPlayer)
+        BTNRestart= findViewById(R.id.BTNRestart)
+
+        Tablero= Array(rows){Array(cols){""} }
+
+        //events
+        for (i in BTNTablero.indices)
+        {
+            val row = i / rows
+            val col = i % cols
+            BTNTablero[i].setOnClickListener()
+            {
+                Log.d(tag = "Click", msg = "Hiciste click en ($row, $col)")
+                click(row,col,BTNTablero[i])
+            }
+        }
+        BTNRestart.setOnClickListener()
+        {
+            Log.d(tag = "Click", msg = "Hiciste click en Reiniciar")
+        }
     }
+
+    private fun click(row: Int, col: Int, button: Button) {
+        if (button.text=="")
+        {
+            if (currentPlayer==0)
+            {
+                button.setText("0")
+                currentPlayer=1
+                Tablero[row][col]="0"
+                TXVPlayer.setText(getString(resid = R.string.playerX))
+            }
+            else
+            {
+                button.setText("X")
+                currentPlayer= 0
+                Tablero[row][col]= "X"
+                TXVPlayer.setText(getString(resid = R.string.playerO))
+            }
+            verifyVictory()
+        }
+    }
+
+    private fun verifyVictory() {
+        if (verifyCols()||verifyRows()||verifyDiags())
+        {
+            TXVPlayer.setText(getString(resid = R.string.playerXwin))
+        }
+        else
+        {
+            TXVPlayer.setText(getString(resid = R.string.playerOwin))
+        }
+    }
+}
+private fun verifyCols(): Boolean
+{
+    for (i in 0 <= ..<cols)
+    {
+        if (Tablero[0][i]==Tablero[0][i]==Tablero[2][i] &&Tablero[0][i]="")
+    }
+    return true
+}
+private fun verifyRows(): Boolean
+{
+    for (i in 0 <= ..<rows)
+    {
+        if (Tablero[i][0]==Tablero[i][0]==Tablero[i][2]&&Tablero[0][i]="")
+    }
+    return true
+}
+private fun verifyDiags(): Boolean
+{
+    if ((Tablero[0][0]==Tablero[1][1] && Tablero[0][0]==Tablero[2][2]&&Tablero[0][0]="")||
+    (Tablero[0][2]==Tablero[1][1] && Tablero[0][2]==Tablero[2][0]&&Tablero[0][2]=""))
+    return true
 }
