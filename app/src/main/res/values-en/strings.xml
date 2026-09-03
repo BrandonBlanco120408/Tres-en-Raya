@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tic Tac Toc</string>
+    <string name="apptitle">Tic Tac Toc</string>
+    <string name="playerX">Player X</string>
+    <string name="playerO">Player 0</string>
+    <string name="playerXwin">Player X Win</string>
+    <string name="playerOwin">Player 0 Win</string>
+    <string name="Restart">Restart Game</string>
+    <string name="noWinner">No Winner!!\n</string>
+</resources>
