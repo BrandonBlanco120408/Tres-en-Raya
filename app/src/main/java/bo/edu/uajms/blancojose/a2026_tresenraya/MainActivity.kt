@@ -2,6 +2,7 @@ package bo.edu.uajms.blancojose.a2026_tresenraya
 
 import android.os.Bundle
 import android.util.Log
+import android.view.View
 import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
@@ -53,7 +54,7 @@ class MainActivity : AppCompatActivity() {
         BTNRestart.setOnClickListener()
         {
             Log.d("Click", "Hiciste click en Reiniciar")
-
+            enableGame()
         }
     }
 
@@ -71,20 +72,54 @@ class MainActivity : AppCompatActivity() {
                 TXVPlayer.setText(getString(R.string.playerO))
             }
             verifyVictory()
+            verifyNoWinner()
         }
     }
 
-    private fun verifyVictory() {
-        if (verifyCols() || verifyRows() || verifyDiags()) {
-            TXVPlayer.setText(getString(R.string.playerXwin))
-        } else {
-            TXVPlayer.setText(getString(R.string.playerOwin))
+    private fun verifyVictory()
+    {
+        if (verifyCols() || verifyRows() || verifyDiags())
+        {
+            printArray()
+            if (currentPlayer==0)
+            {
+                TXVPlayer.setText(getString(R.string.playerXwin))
+            }
+            else
+            {
+            TXVPlayer.setText("Gano el jugador 0")
+            }
+            disableGame()
         }
     }
+
+    private fun verifyNoWinner()
+    {
+        var ban: Boolean=false;
+        for (i in 0..<rows)
+        {
+            for (j in 0..<cols)
+            {
+                if (Tablero[i][j]=="")
+                {
+                    ban=true;
+                    break
+                }
+            }
+        }
+        if (!ban)
+        {
+            TXVPlayer.setText(getString(R.string.noWinner))
+            disableGame()
+        }
+    }
+
 
     private fun verifyCols(): Boolean {
-        for (i in 0..<cols) {
-            if (Tablero[0][i] == Tablero[1][i] && Tablero[0][i] == Tablero[2][i] && Tablero[0][i] != "") {
+        for (i in 0..<cols)
+        {
+            if (Tablero[0][i] == Tablero[1][i] && Tablero[0][i] == Tablero[2][i] && Tablero[0][i] != "")
+            {
                 return true
             }
         }
@@ -107,5 +142,31 @@ class MainActivity : AppCompatActivity() {
             return true
         }
         return false
+    }
+
+    private fun printArray(){
+        Log.d("Click", "${Tablero[0][0]} - ${Tablero[0][1]} - ${Tablero[0][2]} - " +
+                "${Tablero[1][0]} - ${Tablero[1][1]} - ${Tablero[1][2]} - "+
+                "${Tablero[2][0]} - ${Tablero[2][1]} - ${Tablero[2][2]} - ")
+    }
+
+    private fun enableGame() {
+        Tablero = Array(rows) { Array(cols) { "" } }
+        for (i in BTNTablero.indices)
+        {
+            BTNTablero[i].isEnabled=true;
+            BTNTablero[i].setText("")
+            BTNRestart.visibility = View.INVISIBLE
+        }
+        currentPlayer = 0;
+        TXVPlayer.setText(R.string.playerO)
+    }
+
+    private fun disableGame() {
+        for (i in BTNTablero.indices) {
+
+            BTNTablero[i].isEnabled=false;
+            BTNRestart.visibility = View.VISIBLE
+        }
     }
 }
